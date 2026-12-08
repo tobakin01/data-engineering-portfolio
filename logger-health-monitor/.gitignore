@@ -1,0 +1,17 @@
+# Real site details stay out of the public repo
+dashboard/loggers.csv
+agent/agent_config.json
+
+# Generated at run time
+agent/agent_state.json
+agent/*.log
+dashboard/dashboard.html
+dashboard/logger_status.csv
+demo/status/
+demo/work/
+demo/dashboard.html
+demo/logger_status.csv
+*.tmp
+
+__pycache__/
+.pytest_cache/

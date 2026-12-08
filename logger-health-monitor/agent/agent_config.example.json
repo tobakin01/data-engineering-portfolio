@@ -1,0 +1,9 @@
+{
+  "logger_id": "DL21",
+  "data_folder": "D:/DewesoftData",
+  "setup_file": "D:/DewesoftSetups/Site_A_monitoring.dxs",
+  "setup_folder": "",
+  "output_folder": "C:/Users/logger/OneDrive - YourCompany/LoggerStatus",
+  "dewesoft_process_names": ["dewesoft"],
+  "stall_minutes": 30
+}

@@ -1,5 +1,4 @@
 ﻿# Data Engineering Portfolio
-# Data Engineering Portfolio
 
 Welcome to my Data Engineering portfolio.
 
@@ -20,10 +19,15 @@ Aspiring Data Engineer building production-style projects using modern data stac
 
 ---
 
-## Projects (Coming Soon)
+## Projects
 
-1. Python ETL Pipeline (Local to CSV)
-2. SQL Data Modelling Project
-3. Azure Data Lake Integration
-4. Databricks Transformation Workflow
+| # | Project | What it shows |
+|---|---------|---------------|
+| 1 | [Data Logger Health Monitor](logger-health-monitor/) | Python pipeline that collects health data from remote substation data loggers (online, Dewesoft storing, disk space, calibration due dates) into one dashboard and CSV |
+
+### Coming soon
+
+- SQL Data Modelling Project
+- Azure Data Lake Integration
+- Databricks Transformation Workflow
 

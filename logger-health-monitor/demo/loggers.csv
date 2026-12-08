@@ -1,0 +1,9 @@
+logger_id,site,notes
+DL21,Site A - Feeder Station,25 kV OCL voltage and feeder currents
+DL22,Site B - Track Sectioning Cabin,Harmonics survey
+DL23,Site C - Mid-Point TSC,Return current monitoring
+DL24,Site D - Depot Supply Point,Depot shore supply
+DL25,Site E - Feeder Station,Long-term power quality
+DL26,Site F - BESS Connection,Battery storage export trial
+DL27,Site G - Feeder Station,Installed this week
+DL28,Site H - Track Sectioning Cabin,EMC background survey

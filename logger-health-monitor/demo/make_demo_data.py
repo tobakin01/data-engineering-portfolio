@@ -57,21 +57,21 @@ STANDARD = lambda d1, d2, d3: [  # noqa: E731 - small table builder
 # id, (start_h, end_h) of simulated runs relative to now, data-file growth window,
 # dewesoft running?, disk (total GiB, free GiB at end, fill GiB/h), setup text
 SCENARIOS = [
-    dict(id="DL21", runs=(-6, 0), grow_until=0, dewesoft=True, disk=(476, 312, 0.35),
+    dict(id="DTLG21", runs=(-6, 0), grow_until=0, dewesoft=True, disk=(476, 312, 0.35),
          setup=xml_setup(STANDARD(due(320), due(410), due(500)))),
-    dict(id="DL22", runs=(-6, 0), grow_until=0, dewesoft=True, disk=(476, 140, 0.10),
+    dict(id="DTLG22", runs=(-6, 0), grow_until=0, dewesoft=True, disk=(476, 140, 0.10),
          setup=xml_setup(STANDARD(due(40), due(260), due(300)), attribute_style=True)),
-    dict(id="DL23", runs=(-11, -5), grow_until=-5, dewesoft=True, disk=(238, 96, 0.20),
+    dict(id="DTLG23", runs=(-11, -5), grow_until=-5, dewesoft=True, disk=(238, 96, 0.20),
          setup=xml_setup(STANDARD(due(150), due(20), due(400)))),
-    dict(id="DL24", runs=(-6, 0), grow_until=-1.6, dewesoft=True, disk=(476, 260, 0.30),
+    dict(id="DTLG24", runs=(-6, 0), grow_until=-1.6, dewesoft=True, disk=(476, 260, 0.30),
          setup=xml_setup(STANDARD(due(230), due(350), due(365)))),
-    dict(id="DL25", runs=(-6, 0), grow_until=0, dewesoft=True, disk=(476, 18, 0.40),
+    dict(id="DTLG25", runs=(-6, 0), grow_until=0, dewesoft=True, disk=(476, 18, 0.40),
          setup="Plain-text demo setup\nU_OCL;VT array _ " + due(210) + "\nI_Feeder1;CT 2000-1A _ " + due(140) + "\n"),
-    dict(id="DL26", runs=(-6, 0), grow_until=0, dewesoft=True, disk=(476, 290, 0.25),
+    dict(id="DTLG26", runs=(-6, 0), grow_until=0, dewesoft=True, disk=(476, 290, 0.25),
          setup=xml_setup(STANDARD(due(-12), due(60), due(400)))),
-    dict(id="DL28", runs=(-6, 0), grow_until=-2, dewesoft_until=-2, dewesoft=True, disk=(476, 205, 0.30),
+    dict(id="DTLG28", runs=(-6, 0), grow_until=-2, dewesoft_until=-2, dewesoft=True, disk=(476, 205, 0.30),
          setup=xml_setup([("U_OCL", "VT array"), ("I_Feeder1", "CT 2000-1A"), ("I_Return", "Rogowski coil R3")])),
-    # DL27 is in the register but never reports (agent not installed yet).
+    # DTLG27 is in the register but never reports (agent not installed yet).
 ]
 
 

@@ -66,6 +66,7 @@ class LoggerHealth:
     disk_free_bytes: Optional[int] = None
     disk_days_left: Optional[float] = None
     in_register: bool = True
+    info: dict = field(default_factory=dict)  # extra facts for the detail panel
 
     @property
     def checks(self) -> list:
@@ -218,6 +219,16 @@ def assess(
     disk, used_fraction, free, days_left = check_disk(report, online, t)
     calibration, cal_rows = check_calibration(report, setup, now.astimezone().date(), t)
     row = register_row or {}
+    rep = report or {}
+    method = {"xml": "channel descriptions (XML)", "text": "description text scan"}.get(getattr(setup, "method", ""), "")
+    info = {
+        "Last report": local_stamp(last_report) if last_report else "",
+        "PC name": rep.get("hostname") or "",
+        "Data file": (rep.get("storing") or {}).get("current_file") or "",
+        "Setup file": (rep.get("setup") or {}).get("source") or "",
+        "Calibration read from": method or (setup.note if setup else ""),
+        "Agent version": rep.get("agent_version") or "",
+    }
     return LoggerHealth(
         logger_id=logger_id,
         site=row.get("site", ""),
@@ -233,4 +244,5 @@ def assess(
         disk_free_bytes=free,
         disk_days_left=days_left,
         in_register=register_row is not None,
+        info={k: v for k, v in info.items() if v},
     )

@@ -14,7 +14,7 @@ T0 = 1_800_000_000.0  # a fixed "now" so tests don't depend on the clock
 def make_cfg(tmp_path, **overrides):
     data = tmp_path / "data"
     data.mkdir(exist_ok=True)
-    cfg = {**agent.DEFAULTS, "logger_id": "DL99", "data_folder": str(data), "output_folder": str(tmp_path / "out")}
+    cfg = {**agent.DEFAULTS, "logger_id": "DTLG99", "data_folder": str(data), "output_folder": str(tmp_path / "out")}
     cfg.update(overrides)
     return cfg
 
@@ -153,11 +153,11 @@ def test_run_once_writes_status_and_copies_setup(tmp_path):
     report, state = agent.run_once(cfg, {}, now=T0, process_names=["DEWEsoft.exe"], disk_usage=disk)
 
     out = tmp_path / "out"
-    saved = json.loads((out / "DL99.status.json").read_text())
+    saved = json.loads((out / "DTLG99.status.json").read_text())
     assert saved == report
     assert saved["storing"]["status"] == "storing"
-    assert saved["setup"]["copied_as"] == "DL99.setup.dxs"
-    assert (out / "DL99.setup.dxs").read_text() == setup.read_text()
+    assert saved["setup"]["copied_as"] == "DTLG99.setup.dxs"
+    assert (out / "DTLG99.setup.dxs").read_text() == setup.read_text()
     assert saved["errors"] == []
     assert not list(out.glob("*.tmp"))  # no temp files left behind
 
@@ -173,11 +173,11 @@ def test_setup_only_rewritten_when_changed(tmp_path, monkeypatch):
     real = agent.atomic_write_bytes
     monkeypatch.setattr(agent, "atomic_write_bytes", lambda dest, data: (writes.append(dest.name), real(dest, data)))
     agent.run_once(cfg, {}, now=T0 + 900, process_names=[], disk_usage=disk)
-    assert writes == ["DL99.status.json"]  # unchanged setup not re-copied (saves 4G data)
+    assert writes == ["DTLG99.status.json"]  # unchanged setup not re-copied (saves 4G data)
 
     setup.write_text("v2")
     agent.run_once(cfg, {}, now=T0 + 1800, process_names=[], disk_usage=disk)
-    assert "DL99.setup.dxs" in writes
+    assert "DTLG99.setup.dxs" in writes
 
 
 def test_one_failing_check_does_not_stop_the_others(tmp_path):
@@ -205,14 +205,14 @@ def test_setup_folder_picks_newest_dxs(tmp_path):
 
 def test_config_with_notepad_bom_and_defaults(tmp_path):
     path = tmp_path / "agent_config.json"
-    path.write_bytes(b"\xef\xbb\xbf" + json.dumps({"logger_id": "DL1", "data_folder": "D:/x", "output_folder": "E:/y"}).encode())
+    path.write_bytes(b"\xef\xbb\xbf" + json.dumps({"logger_id": "DTLG1", "data_folder": "D:/x", "output_folder": "E:/y"}).encode())
     cfg = agent.load_config(path)
     assert cfg["stall_minutes"] == 30 and cfg["data_file_pattern"] == "*.dxd"
 
 
 def test_config_missing_required_field(tmp_path):
     path = tmp_path / "agent_config.json"
-    path.write_text(json.dumps({"logger_id": "DL1"}))
+    path.write_text(json.dumps({"logger_id": "DTLG1"}))
     with pytest.raises(ValueError, match="data_folder, output_folder"):
         agent.load_config(path)
 
@@ -223,5 +223,5 @@ def test_main_end_to_end(tmp_path, capsys):
     cfg_path = tmp_path / "agent_config.json"
     cfg_path.write_text(json.dumps(cfg))
     assert agent.main(["--config", str(cfg_path), "--state", str(tmp_path / "state.json"), "--log", str(tmp_path / "a.log")]) == 0
-    assert (tmp_path / "out" / "DL99.status.json").exists()
+    assert (tmp_path / "out" / "DTLG99.status.json").exists()
     assert "storing" in json.loads((tmp_path / "state.json").read_text())

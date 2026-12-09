@@ -1,3 +1,3 @@
 logger_id,site,notes
-DL21,Site A - Feeder Station,25 kV OCL voltage and feeder currents
-DL22,Site B - Track Sectioning Cabin,Harmonics survey
+DTLG21,Site A - Feeder Station,25 kV OCL voltage and feeder currents
+DTLG22,Site B - Track Sectioning Cabin,Harmonics survey

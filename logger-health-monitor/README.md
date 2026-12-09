@@ -15,6 +15,18 @@ Today these are checked by logging in to each logger one at a time through TeamV
 
 *Demo data: eight fictional loggers, one for each state the dashboard can show.*
 
+### What you can do on the page
+
+- **Click a summary tile** (Needs action, Offline, Not storing, Low disk space, Calibration due) to show only those loggers. Click it again to show all.
+- **Search** by logger ID or site, and **sort** by worst first, logger ID, fewest disk days left, or next calibration due.
+- **Open a logger's details** to see every channel's calibration date, the data file, PC name and any problems the agent reported.
+- **Plan site visits** on the 12-month timeline: calibration due dates (●) and projected disk-full dates (◆) for each logger. Point at a marker for details. Visits close together on one row can be combined. The table under it lists everything overdue or due in the next 90 days.
+- With `--watch`, the page refreshes itself and remembers your filter, search and sort.
+
+![Site visit planner timeline and due list](docs/visit-planner.png)
+
+It is one HTML file with no downloads: it works offline, from SharePoint or as an email attachment.
+
 ---
 
 ## How it works
@@ -26,7 +38,7 @@ flowchart LR
         AG["logger_agent.py<br/>every 15 min"]
         DW -. reads files only .-> AG
     end
-    AG -- "DL21.status.json<br/>DL21.setup.dxs" --> SF[("Shared folder<br/>OneDrive / SharePoint")]
+    AG -- "DTLG21.status.json<br/>DTLG21.setup.dxs" --> SF[("Shared folder<br/>OneDrive / SharePoint")]
     SF --> DB["build_dashboard.py<br/>(your laptop)"]
     DB --> HTML["dashboard.html"]
     DB --> CSV["logger_status.csv<br/>(reports / Power BI)"]
@@ -73,7 +85,7 @@ Needs Python 3.9+ and nothing else.
 ```bash
 cd logger-health-monitor
 python demo/make_demo_data.py
-python dashboard/build_dashboard.py --status-folder demo/status --register demo/loggers.csv --out demo/dashboard.html
+python dashboard/build_dashboard.py --status-folder demo/status --register demo/loggers.csv --out demo/dashboard.html --note "Demo data"
 ```
 
 Then open `demo/dashboard.html` in a browser. The demo runs the **real agent code** against fake Dewesoft folders, so it exercises the same logic as a live logger.
@@ -93,7 +105,7 @@ Dewesoft's setup file layout and process name can vary between versions. Before 
 
 ### Step 1: choose the shared folder
 
-Recommended: a SharePoint or OneDrive folder, e.g. `LoggerStatus`, synced on each logger and on your laptop. Each logger writes only its own two files (`DLxx.status.json`, `DLxx.setup.dxs`). That is about 2 KB every 15 minutes, plus the setup file only when it changes, which is negligible on 4G.
+Recommended: a SharePoint or OneDrive folder, e.g. `LoggerStatus`, synced on each logger and on your laptop. Each logger writes only its own two files (`DTLGxx.status.json`, `DTLGxx.setup.dxs`). That is about 2 KB every 15 minutes, plus the setup file only when it changes, which is negligible on 4G.
 
 ### Step 2: install the agent on each logger (via TeamViewer)
 
@@ -104,7 +116,7 @@ Recommended: a SharePoint or OneDrive folder, e.g. `LoggerStatus`, synced on eac
 
    ```json
    {
-     "logger_id": "DL21",
+     "logger_id": "DTLG21",
      "data_folder": "D:/DewesoftData",
      "setup_file": "D:/DewesoftSetups/Site_A_monitoring.dxs",
      "output_folder": "C:/Users/logger/OneDrive - YourCompany/LoggerStatus",
@@ -152,10 +164,10 @@ logger-health-monitor/
 │   ├── build_dashboard.py           # CLI: status folder -> dashboard.html + CSV
 │   ├── calibration.py               # reads "Equipment _ DD/MM/YY" from setup files
 │   ├── health.py                    # green / amber / red rules (thresholds in one place)
-│   ├── render_html.py               # self-contained HTML page (no JavaScript)
+│   ├── render_html.py               # self-contained interactive page (filters, timeline)
 │   └── loggers.example.csv
 ├── demo/                            # fake loggers driven through the real agent code
-├── tests/                           # 49 pytest tests
+├── tests/                           # 56 pytest tests
 └── docs/dashboard-demo.png
 ```
 
@@ -170,4 +182,4 @@ Run the tests: `pip install -r requirements-dev.txt` then `python -m pytest`.
 
 ## Skills demonstrated
 
-Python (standard library, `dataclasses`, `pathlib`), file-based data ingestion from remote sites, defensive parsing of unknown file formats, rule-based data quality checks, atomic file writes for sync-safe pipelines, automated testing with pytest (49 tests including an end-to-end run), and accessible dashboard design (status shown by icon + label + colour, with dark mode and a mobile layout).
+Python (standard library, `dataclasses`, `pathlib`), file-based data ingestion from remote sites, defensive parsing of unknown file formats, rule-based data quality checks, atomic file writes for sync-safe pipelines, automated testing with pytest (56 tests including an end-to-end run and checks that text from logger files cannot break the page), and interactive, accessible dashboard design (filters, search, sort and a timeline in plain JavaScript with no libraries; status shown by icon + label + colour; dark mode and a mobile layout).

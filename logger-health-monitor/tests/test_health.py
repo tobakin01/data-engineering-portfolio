@@ -11,7 +11,7 @@ GiB = 1024**3
 def report(minutes_ago=5, storing="storing", free_gib=300, total_gib=476, rate_gib_h=0.3, reason=""):
     stamp = (NOW - timedelta(minutes=minutes_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {
-        "logger_id": "DL21",
+        "logger_id": "DTLG21",
         "reported_at_utc": stamp,
         "storing": {"status": storing, "reason": reason, "current_file": "a.dxd", "last_growth_utc": stamp},
         "disk": {"total_bytes": total_gib * GiB, "free_bytes": free_gib * GiB,
@@ -27,7 +27,7 @@ def setup(*days_from_today):
 
 
 def run(rep=None, cal=None, error=None):
-    return assess("DL21", {"site": "Site A"}, rep, error, cal, NOW, T)
+    return assess("DTLG21", {"site": "Site A"}, rep, error, cal, NOW, T)
 
 
 # --- online -----------------------------------------------------------------

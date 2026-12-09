@@ -154,6 +154,7 @@ def main(argv: Optional[list] = None) -> int:
     p.add_argument("--watch", type=int, default=0, metavar="SECONDS", help="rebuild every N seconds")
     p.add_argument("--offline-minutes", type=float, default=Thresholds.offline_after_minutes)
     p.add_argument("--cal-warning-days", type=int, default=Thresholds.cal_warning_days)
+    p.add_argument("--note", default="", help="extra line under the title, e.g. 'Demo data'")
     args = p.parse_args(argv)
 
     t = Thresholds(offline_after_minutes=args.offline_minutes, cal_warning_days=args.cal_warning_days)
@@ -165,7 +166,7 @@ def main(argv: Optional[list] = None) -> int:
     while True:
         now = datetime.now(timezone.utc)
         loggers = build(args.status_folder, args.register, t, now)
-        write_text_atomic(args.out, render(loggers, now, t, refresh_seconds=args.watch or None))
+        write_text_atomic(args.out, render(loggers, now, t, refresh_seconds=args.watch or None, note=args.note))
         write_text_atomic(csv_path, to_csv(loggers, now))
         print(f"\n{now.astimezone():%H:%M:%S}  {len(loggers)} loggers  ->  {args.out}")
         print_summary(loggers)
